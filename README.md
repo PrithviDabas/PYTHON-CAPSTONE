@@ -1,1 +1,20 @@
-# PYTHON-CAPSTONE
+Weekly Study Time TrackerA menu-driven Python console application for tracking weekly study sessions, storing records in CSV format, computing summary statistics with NumPy and Pandas, and visualizing weekly study patterns with Matplotlib and Seaborn.Program PlanRecord Structure (study_log.csv)Each study session is represented by a StudySession object with three validated fields:FieldTypeConstraintsExampledayintWhole number from 1 (Monday) to 7 (Sunday)1subjectstrNon-empty subject namePythonminutesintPositive whole number (> 0)45Menu & ArchitectureA while True loop in main() displays a 5-option console menu and dispatches each selection to a dedicated function:Add a study session (add_session): Validates day, subject, and minutes using try/except, constructs a StudySession, and appends it to study_log.csv.View saved sessions (view_sessions): Reads study_log.csv and prints all saved sessions in a formatted table.Show study time summary (show_summary): Loads the CSV into Pandas, converts minutes to a NumPy array for total, average, and longest session metrics, and groups total minutes by subject and by day order.Display charts (display_charts): Generates and saves a subject bar chart (subject_study_time.png) and a daily line chart (daily_study_time.png).Exit: Cleanly terminates the menu loop.Repository Filesstudy_tracker.py — Main runnable Python applicationstudy_log.csv — Sample dataset (12 sessions across 3 subjects and 6 days)subject_study_time.png — Bar chart of total study minutes by subjectdaily_study_time.png — Line chart of total study minutes by recorded dayREADME.md — Project documentation, run instructions, test results, and observationsSetup and Run InstructionsPrerequisitesPython 3.10 or higherRequired packages: numpy, pandas, matplotlib, seabornInstallationpip install numpy pandas matplotlib seaborn
+Running the ApplicationPlace study_tracker.py and study_log.csv in the same folder, then run:python study_tracker.py
+Follow the on-screen prompts (1–5) to add sessions, inspect saved logs, view the NumPy/Pandas summary, generate charts, or exit.Sample Output (Summary)--- Weekly Study Time Summary ---
+Total Study Time       : 590 minutes (9.83 hours)
+Average per Session    : 49.17 minutes
+Longest Single Session : 75 minutes
+
+Total Minutes by Subject:
+  Python            :  285 min (48.3%)
+  Web Development   :  170 min (28.8%)
+  Linear Algebra    :  135 min (22.9%)
+
+Total Minutes by Day (in day order):
+  Day 1 (Monday   ):   75 min
+  Day 2 (Tuesday  ):  110 min
+  Day 3 (Wednesday):   95 min
+  Day 4 (Thursday ):   80 min
+  Day 5 (Friday   ):  115 min
+  Day 6 (Saturday ):  115 min
+ChartsTotal Study Time by SubjectTotal Study Time by Recorded DayTest ResultsTest CaseInput / ScenarioExpected BehaviorActual ResultStatus1. Valid EntryOption 1 -> Day 7, Subject Python, Minutes 50Creates StudySession, appends 7,Python,50 to study_log.csv, confirms savePrinted Saved session: Day 7 (Sunday   ) | Python | 50 min and persisted recordPASS2. Invalid Minutes EntryOption 1 -> Minutes -25 and Minutes fortyCatches ValueError via try/except, rejects input without modifying CSVPrinted Error: Minutes studied must be greater than 0. and Error: Minutes studied must be a positive whole number.PASS3. Missing CSV FileOption 2 (view_sessions) and Option 3 (show_summary) when study_log.csv does not existCatches FileNotFoundError via try/except and prints a clear recovery messagePrinted Error: File 'study_log.csv' not found. Add a session first to create it. without crashingPASSObservations Based on the ChartsPython Dominates Weekly Study Time: Python accounts for 285 minutes (48.3%) of the 590 total minutes studied—more than double the time spent on Linear Algebra (135 minutes, 22.9%) and 67.6% more than Web Development (170 minutes, 28.8%). Balancing future weeks by adding one extra Linear Algebra session would distribute effort more evenly across subjects.Study Volume Peaks Late in the Week: Daily study time climbs to its highest levels on Friday (115 minutes) and Saturday (115 minutes), whereas Monday (75 minutes) and Thursday (80 minutes) are the lightest recorded days and Sunday has no logged sessions. Front-loading a slightly longer session on Monday or Thursday would smooth out the weekly workload.
